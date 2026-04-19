@@ -1,0 +1,24 @@
+[
+    {
+      "name": "django_protected_access_review",
+      "type": "real_pr",
+      "pr_url": "https://github.com/django/django/pull/19037",
+      "expected_approval_recommendation": "REVIEW",
+      "expected_workflow_decision": "NEEDS_REVIEW",
+      "expected_final_action": "QUEUED_FOR_HUMAN_REVIEW",
+      "expected_min_reviewable_findings": 1,
+      "expected_max_reviewable_findings": 5,
+      "notes": "Framework-internal protected member access should trigger REVIEW, not BLOCK."
+    },
+    {
+      "name": "requests_non_python_pr",
+      "type": "real_pr",
+      "pr_url": "https://github.com/psf/requests/pull/6500",
+      "expected_approval_recommendation": "APPROVE",
+      "expected_workflow_decision": "AUTO_APPROVE",
+      "expected_final_action": "AUTO_APPROVED",
+      "expected_min_reviewable_findings": 0,
+      "expected_max_reviewable_findings": 0,
+      "notes": "No Python files changed, so system should safely auto-approve."
+    }
+  ]

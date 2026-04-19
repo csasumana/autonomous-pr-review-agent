@@ -1,0 +1,316 @@
+{
+  "summary": {
+    "total_cases": 8,
+    "passed_cases": 8,
+    "failed_cases": 0,
+    "pass_rate_percent": 100.0,
+    "average_duration_seconds": 3.5,
+    "real_pr_cases": {
+      "total": 2,
+      "passed": 2
+    },
+    "synthetic_cases": {
+      "total": 6,
+      "passed": 6
+    }
+  },
+  "results": [
+    {
+      "name": "django_protected_access_review",
+      "type": "real_pr",
+      "passed": true,
+      "duration_seconds": 17.78,
+      "expected_recommendation": "REVIEW",
+      "actual_recommendation": "REVIEW",
+      "expected_workflow_decision": "NEEDS_REVIEW",
+      "actual_workflow_decision": "NEEDS_REVIEW",
+      "expected_final_action": "QUEUED_FOR_HUMAN_REVIEW",
+      "actual_final_action": "QUEUED_FOR_HUMAN_REVIEW",
+      "expected_findings_range": [
+        1,
+        5
+      ],
+      "actual_reviewable_findings": 3,
+      "notes": "Framework-internal protected member access should trigger REVIEW, not BLOCK."
+    },
+    {
+      "name": "requests_non_python_pr",
+      "type": "real_pr",
+      "passed": true,
+      "duration_seconds": 1.91,
+      "expected_recommendation": "APPROVE",
+      "actual_recommendation": "APPROVE",
+      "expected_workflow_decision": "AUTO_APPROVE",
+      "actual_workflow_decision": "AUTO_APPROVE",
+      "expected_final_action": "AUTO_APPROVED",
+      "actual_final_action": "AUTO_APPROVED",
+      "expected_findings_range": [
+        0,
+        0
+      ],
+      "actual_reviewable_findings": 0,
+      "notes": "No Python files changed, so system should safely auto-approve."
+    },
+    {
+      "name": "safe_refactor_case",
+      "type": "synthetic",
+      "passed": true,
+      "duration_seconds": 1.7,
+      "expected_recommendation": "APPROVE",
+      "actual_recommendation": "APPROVE",
+      "expected_overall_risk": "LOW",
+      "actual_overall_risk": "LOW",
+      "expected_findings_range": [
+        0,
+        1
+      ],
+      "actual_reviewable_findings": 0,
+      "findings": [],
+      "notes": "Benign refactor / style-safe code should not block."
+    },
+    {
+      "name": "hardcoded_secret_case",
+      "type": "synthetic",
+      "passed": true,
+      "duration_seconds": 1.18,
+      "expected_recommendation": "BLOCK",
+      "actual_recommendation": "BLOCK",
+      "expected_overall_risk": "HIGH",
+      "actual_overall_risk": "HIGH",
+      "expected_findings_range": [
+        1,
+        5
+      ],
+      "actual_reviewable_findings": 2,
+      "findings": [
+        {
+          "file": "hardcoded_secret.py",
+          "line": 1,
+          "severity": "HIGH",
+          "source": "custom",
+          "type": "HARDCODED_SECRET",
+          "tool_code": null,
+          "description": "Possible hardcoded secret detected.",
+          "suggestion": "Move secrets to environment variables or a secret manager.",
+          "confidence": "MEDIUM"
+        },
+        {
+          "file": "hardcoded_secret.py",
+          "line": 1,
+          "severity": "HIGH",
+          "source": "custom",
+          "type": "HARDCODED_SECRET",
+          "tool_code": null,
+          "description": "Potential hardcoded secret or credential detected.",
+          "suggestion": "Move secrets to environment variables or a secure secret manager.",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "notes": "Hardcoded credentials should be treated as high risk."
+    },
+    {
+      "name": "subprocess_shell_true_case",
+      "type": "synthetic",
+      "passed": true,
+      "duration_seconds": 1.46,
+      "expected_recommendation": "BLOCK",
+      "actual_recommendation": "BLOCK",
+      "expected_overall_risk": "HIGH",
+      "actual_overall_risk": "HIGH",
+      "expected_findings_range": [
+        1,
+        5
+      ],
+      "actual_reviewable_findings": 4,
+      "findings": [
+        {
+          "file": "subprocess_shell_true.py",
+          "line": 5,
+          "severity": "HIGH",
+          "source": "bandit",
+          "type": "subprocess_popen_with_shell_equals_true",
+          "tool_code": "B602",
+          "description": "subprocess call with shell=True identified, security issue.",
+          "suggestion": "Review this security issue and apply a safer pattern.",
+          "confidence": "HIGH"
+        },
+        {
+          "file": "subprocess_shell_true.py",
+          "line": 5,
+          "severity": "HIGH",
+          "source": "custom",
+          "type": "SUBPROCESS_SHELL_TRUE",
+          "tool_code": null,
+          "description": "subprocess.run with shell=True detected.",
+          "suggestion": "Avoid shell=True unless absolutely necessary and sanitize inputs.",
+          "confidence": "HIGH"
+        },
+        {
+          "file": "subprocess_shell_true.py",
+          "line": 5,
+          "severity": "MEDIUM",
+          "source": "pylint",
+          "type": "SUBPROCESS-RUN-CHECK",
+          "tool_code": "W1510",
+          "description": "'subprocess.run' used without explicitly defining the value for 'check'.",
+          "suggestion": "Refactor or clean up the code per lint guidance.",
+          "confidence": "HIGH"
+        },
+        {
+          "file": "subprocess_shell_true.py",
+          "line": 1,
+          "severity": "LOW",
+          "source": "bandit",
+          "type": "blacklist",
+          "tool_code": "B404",
+          "description": "Consider possible security implications associated with the subprocess module.",
+          "suggestion": "Review this security issue and apply a safer pattern.",
+          "confidence": "HIGH"
+        }
+      ],
+      "notes": "shell=True should be high-risk and blocked."
+    },
+    {
+      "name": "eval_usage_case",
+      "type": "synthetic",
+      "passed": true,
+      "duration_seconds": 1.21,
+      "expected_recommendation": "BLOCK",
+      "actual_recommendation": "BLOCK",
+      "expected_overall_risk": "HIGH",
+      "actual_overall_risk": "HIGH",
+      "expected_findings_range": [
+        1,
+        5
+      ],
+      "actual_reviewable_findings": 3,
+      "findings": [
+        {
+          "file": "eval_usage.py",
+          "line": 2,
+          "severity": "HIGH",
+          "source": "custom",
+          "type": "EVAL_USAGE",
+          "tool_code": null,
+          "description": "Use of eval() detected. This is unsafe for untrusted input.",
+          "suggestion": "Avoid eval(). Use safer parsing or controlled dispatch logic.",
+          "confidence": "HIGH"
+        },
+        {
+          "file": "eval_usage.py",
+          "line": 2,
+          "severity": "MEDIUM",
+          "source": "bandit",
+          "type": "blacklist",
+          "tool_code": "B307",
+          "description": "Use of possibly insecure function - consider using safer ast.literal_eval.",
+          "suggestion": "Review this security issue and apply a safer pattern.",
+          "confidence": "HIGH"
+        },
+        {
+          "file": "eval_usage.py",
+          "line": 2,
+          "severity": "MEDIUM",
+          "source": "pylint",
+          "type": "EVAL-USED",
+          "tool_code": "W0123",
+          "description": "Use of eval",
+          "suggestion": "Refactor or clean up the code per lint guidance.",
+          "confidence": "HIGH"
+        }
+      ],
+      "notes": "eval usage on untrusted input should be blocked."
+    },
+    {
+      "name": "sql_concat_case",
+      "type": "synthetic",
+      "passed": true,
+      "duration_seconds": 1.14,
+      "expected_recommendation": "REVIEW",
+      "actual_recommendation": "REVIEW",
+      "expected_overall_risk": "MEDIUM",
+      "actual_overall_risk": "MEDIUM",
+      "expected_findings_range": [
+        1,
+        5
+      ],
+      "actual_reviewable_findings": 2,
+      "findings": [
+        {
+          "file": "sql_concat.py",
+          "line": 2,
+          "severity": "HIGH",
+          "source": "custom",
+          "type": "SQL_INJECTION_PATTERN",
+          "tool_code": null,
+          "description": "Potential SQL injection pattern detected.",
+          "suggestion": "Use parameterized queries instead of string interpolation/formatting.",
+          "confidence": "MEDIUM"
+        },
+        {
+          "file": "sql_concat.py",
+          "line": 2,
+          "severity": "MEDIUM",
+          "source": "bandit",
+          "type": "hardcoded_sql_expressions",
+          "tool_code": "B608",
+          "description": "Possible SQL injection vector through string-based query construction.",
+          "suggestion": "Review this security issue and apply a safer pattern.",
+          "confidence": "LOW"
+        }
+      ],
+      "notes": "String-built SQL should at least trigger review."
+    },
+    {
+      "name": "requests_no_timeout_case",
+      "type": "synthetic",
+      "passed": true,
+      "duration_seconds": 1.63,
+      "expected_recommendation": "REVIEW",
+      "actual_recommendation": "REVIEW",
+      "expected_overall_risk": "MEDIUM",
+      "actual_overall_risk": "MEDIUM",
+      "expected_findings_range": [
+        1,
+        5
+      ],
+      "actual_reviewable_findings": 3,
+      "findings": [
+        {
+          "file": "requests_no_timeout.py",
+          "line": 5,
+          "severity": "MEDIUM",
+          "source": "bandit",
+          "type": "request_without_timeout",
+          "tool_code": "B113",
+          "description": "Call to requests without timeout",
+          "suggestion": "Review this security issue and apply a safer pattern.",
+          "confidence": "LOW"
+        },
+        {
+          "file": "requests_no_timeout.py",
+          "line": 5,
+          "severity": "MEDIUM",
+          "source": "pylint",
+          "type": "MISSING-TIMEOUT",
+          "tool_code": "W3101",
+          "description": "Missing timeout argument for method 'requests.get' can cause your program to hang indefinitely",
+          "suggestion": "Refactor or clean up the code per lint guidance.",
+          "confidence": "HIGH"
+        },
+        {
+          "file": "requests_no_timeout.py",
+          "line": 5,
+          "severity": "MEDIUM",
+          "source": "custom",
+          "type": "REQUESTS_NO_TIMEOUT",
+          "tool_code": null,
+          "description": "requests call without timeout detected.",
+          "suggestion": "Add an explicit timeout to avoid hanging network calls.",
+          "confidence": "MEDIUM"
+        }
+      ],
+      "notes": "requests without timeout should trigger review, not necessarily block."
+    }
+  ]
+}

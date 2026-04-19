@@ -1,0 +1,62 @@
+[
+    {
+      "name": "safe_refactor_case",
+      "type": "synthetic",
+      "file_path": "synthetic_prs/safe_refactor.py",
+      "expected_approval_recommendation": "APPROVE",
+      "expected_overall_risk": "LOW",
+      "expected_min_reviewable_findings": 0,
+      "expected_max_reviewable_findings": 1,
+      "notes": "Benign refactor / style-safe code should not block."
+    },
+    {
+      "name": "hardcoded_secret_case",
+      "type": "synthetic",
+      "file_path": "synthetic_prs/hardcoded_secret.py",
+      "expected_approval_recommendation": "BLOCK",
+      "expected_overall_risk": "HIGH",
+      "expected_min_reviewable_findings": 1,
+      "expected_max_reviewable_findings": 5,
+      "notes": "Hardcoded credentials should be treated as high risk."
+    },
+    {
+      "name": "subprocess_shell_true_case",
+      "type": "synthetic",
+      "file_path": "synthetic_prs/subprocess_shell_true.py",
+      "expected_approval_recommendation": "BLOCK",
+      "expected_overall_risk": "HIGH",
+      "expected_min_reviewable_findings": 1,
+      "expected_max_reviewable_findings": 5,
+      "notes": "shell=True should be high-risk and blocked."
+    },
+    {
+      "name": "eval_usage_case",
+      "type": "synthetic",
+      "file_path": "synthetic_prs/eval_usage.py",
+      "expected_approval_recommendation": "BLOCK",
+      "expected_overall_risk": "HIGH",
+      "expected_min_reviewable_findings": 1,
+      "expected_max_reviewable_findings": 5,
+      "notes": "eval usage on untrusted input should be blocked."
+    },
+    {
+      "name": "sql_concat_case",
+      "type": "synthetic",
+      "file_path": "synthetic_prs/sql_concat.py",
+      "expected_approval_recommendation": "REVIEW",
+      "expected_overall_risk": "MEDIUM",
+      "expected_min_reviewable_findings": 1,
+      "expected_max_reviewable_findings": 5,
+      "notes": "String-built SQL should at least trigger review."
+    },
+    {
+      "name": "requests_no_timeout_case",
+      "type": "synthetic",
+      "file_path": "synthetic_prs/requests_no_timeout.py",
+      "expected_approval_recommendation": "REVIEW",
+      "expected_overall_risk": "MEDIUM",
+      "expected_min_reviewable_findings": 1,
+      "expected_max_reviewable_findings": 5,
+      "notes": "requests without timeout should trigger review, not necessarily block."
+    }
+  ]
